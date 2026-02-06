@@ -1,4 +1,4 @@
-# Placement Management System – Student Module
+# Placement Management System 
 
 ## Tech Stack
 - Java 17
