@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Placement Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Placement Management System</h2>
+
+<button onclick="getColleges()">View Colleges</button>
+<button onclick="getStudents()">View Students</button>
+<button onclick="getPlacements()">View Placements</button>
+<button onclick="getUsers()">View Users</button>
+
+<h3>Output:</h3>
+<pre id="output"></pre>
+
+<script>
+    const baseUrl = "http://localhost:8081";
+
+    function getColleges() {
+        fetch(baseUrl + "/college/all")
+            .then(res => res.json())
+            .then(data => showOutput(data));
+    }
+
+    function getStudents() {
+        fetch(baseUrl + "/student/all")
+            .then(res => res.json())
+            .then(data => showOutput(data));
+    }
+
+    function getPlacements() {
+        fetch(baseUrl + "/placement/all")
+            .then(res => res.json())
+            .then(data => showOutput(data));
+    }
+
+    function getUsers() {
+        fetch(baseUrl + "/user/all")
+            .then(res => res.json())
+            .then(data => showOutput(data));
+    }
+
+    function showOutput(data) {
+        document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+    }
+</script>
+
+</body>
+</html>
